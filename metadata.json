@@ -1,0 +1,6 @@
+{
+  "name": "OceanGuard AI",
+  "description": "AI-powered marine debris detection, monitoring, and response platform for maritime command centers.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
