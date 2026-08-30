@@ -99,66 +99,66 @@ export const DashboardPage: React.FC = () => {
     }
   };
 
-  // KPI Tiles definition
+  // KPI Telemetry Tiles definition (Typography-Driven, No Icon Clutter)
   const kpiTiles = [
     {
+      index: '01',
       title: 'Active Alerts',
       value: kpis?.activeAlerts ?? 7,
-      unit: 'Urgent',
-      icon: <Bell className="w-4 h-4 text-rose-600" />,
-      color: 'border-rose-200 bg-[#FFFFFF] text-[#0A1C30]',
+      unit: 'Urgent Events',
+      color: 'border-rose-300/80 bg-[#FFFFFF] text-[#0A1C30]',
       badge: 'ACTION REQ',
-      badgeColor: 'bg-rose-50 text-rose-800 border-rose-200',
+      badgeColor: 'bg-rose-50 text-rose-800 border-rose-300 font-bold',
       action: () => navigate('/detections'),
     },
     {
+      index: '02',
       title: 'Debris Detected',
       value: kpis?.totalDetections ?? 1284,
-      unit: 'Objects',
-      icon: <Radar className="w-4 h-4 text-[#0284C7]" />,
+      unit: 'Objects Tracked',
       color: 'border-sky-900/10 bg-[#FFFFFF] text-[#0A1C30]',
       badge: '+18% 7d',
-      badgeColor: 'bg-[#EBF3F9] text-[#0A1C30] border-sky-200',
+      badgeColor: 'bg-[#EBF3F9] text-sky-900 border-sky-200 font-bold',
       action: () => navigate('/detections'),
     },
     {
+      index: '03',
       title: 'High Risk Incidents',
       value: kpis?.highRiskIncidents ?? 21,
       unit: 'Score ≥60',
-      icon: <ShieldAlert className="w-4 h-4 text-orange-600" />,
       color: 'border-orange-200 bg-[#FFFFFF] text-[#0A1C30]',
       badge: 'CRITICAL',
-      badgeColor: 'bg-orange-50 text-orange-900 border-orange-200',
+      badgeColor: 'bg-orange-50 text-orange-950 border-orange-200 font-bold',
       action: () => navigate('/detections'),
     },
     {
-      title: 'Active Hotspots',
+      index: '04',
+      title: 'Pollution Hotspots',
       value: kpis?.activeHotspots ?? 18,
-      unit: 'Sectors',
-      icon: <Flame className="w-4 h-4 text-amber-600" />,
+      unit: 'Active Sectors',
       color: 'border-sky-900/10 bg-[#FFFFFF] text-[#0A1C30]',
       badge: 'MUMBAI #1',
-      badgeColor: 'bg-[#EBF3F9] text-[#0A1C30] border-sky-200',
+      badgeColor: 'bg-[#EBF3F9] text-sky-900 border-sky-200 font-bold',
       action: () => navigate('/hotspots'),
     },
     {
+      index: '05',
       title: 'Cleanup Missions',
       value: kpis?.cleanupMissionsCount ?? 3,
-      unit: 'Active',
-      icon: <LifeBuoy className="w-4 h-4 text-[#0284C7]" />,
+      unit: 'Active Dispatch',
       color: 'border-sky-900/10 bg-[#FFFFFF] text-[#0A1C30]',
       badge: 'CM-204 NEXT',
-      badgeColor: 'bg-[#EBF3F9] text-[#0A1C30] border-sky-200',
+      badgeColor: 'bg-[#EBF3F9] text-sky-900 border-sky-200 font-bold',
       action: () => navigate('/cleanup'),
     },
     {
-      title: 'Sensors Online',
+      index: '06',
+      title: 'Sensors & Fleet',
       value: kpis?.camerasOnline ?? '14/15',
-      unit: 'Streams',
-      icon: <Video className="w-4 h-4 text-emerald-600" />,
+      unit: 'Streams Online',
       color: 'border-sky-900/10 bg-[#FFFFFF] text-[#0A1C30]',
       badge: '93.3% LIVE',
-      badgeColor: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+      badgeColor: 'bg-emerald-50 text-emerald-900 border-emerald-300 font-bold',
       action: () => navigate('/devices'),
     },
   ];
@@ -207,7 +207,9 @@ export const DashboardPage: React.FC = () => {
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold text-[#567394] tracking-tight">{tile.title}</span>
-              {tile.icon}
+              <span className="text-[10px] font-mono text-sky-900 font-bold bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">
+                {tile.index}
+              </span>
             </div>
             <div>
               <div className="text-2xl font-bold font-mono text-[#0A1C30] tracking-tight">
