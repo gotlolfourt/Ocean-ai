@@ -820,30 +820,30 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
   };
 
   return (
-    <div className={`flex flex-col rounded-2xl border border-black/[0.08] bg-[#FFFFFF] shadow-sm overflow-hidden font-sans ${className}`}>
+    <div className={`flex flex-col rounded-2xl border border-sky-900/15 bg-[#FFFFFF] shadow-sm overflow-hidden font-sans ${className}`}>
       {/* 3D GS Header Toolbar */}
-      <div className="p-3.5 sm:p-4 border-b border-black/[0.08] flex flex-wrap items-center justify-between gap-3 bg-[#FFFFFF]">
+      <div className="p-3.5 sm:p-4 border-b border-sky-900/10 flex flex-wrap items-center justify-between gap-3 bg-[#FFFFFF]">
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-black text-white shadow-sm">
-            <Box className="w-4 h-4" />
+          <div className="p-1.5 rounded-lg bg-gradient-to-br from-[#0284C7] to-[#0A2540] text-white shadow-xs">
+            <Box className="w-4 h-4 text-sky-100" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-[#1C1C1B] tracking-tight font-sans">
+              <h3 className="text-sm font-bold text-[#0A1C30] tracking-tight font-sans">
                 3D Gaussian Splatting (3DGS) Volumetric Scanner
               </h3>
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-purple-50 text-purple-800 border border-purple-200">
+              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300">
                 1.48M GAUSSIANS
               </span>
             </div>
-            <p className="text-[11px] text-[#71716E]">
+            <p className="text-[11px] text-[#567394]">
               Real-time radiance field reconstruction of marine water column, submerged derelict gear, and bathymetry
             </p>
           </div>
         </div>
 
         {/* Render Shader Mode Selector */}
-        <div className="flex items-center gap-1.5 p-1 rounded-lg bg-[#F4F4F2] border border-black/10">
+        <div className="flex items-center gap-1.5 p-1 rounded-lg bg-[#EBF3F9] border border-sky-900/15">
           {(
             [
               { id: 'RADIANCE', label: 'Radiance RGB' },
@@ -858,8 +858,8 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
               onClick={() => setRenderMode(mode.id)}
               className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition-colors ${
                 renderMode === mode.id
-                  ? 'bg-[#1C1C1B] text-[#F4F4F2] font-semibold shadow-sm'
-                  : 'text-[#71716E] hover:text-[#1C1C1B]'
+                  ? 'bg-[#0A2540] text-white font-semibold shadow-xs'
+                  : 'text-[#567394] hover:text-[#0A1C30]'
               }`}
             >
               {mode.label}
@@ -869,7 +869,7 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
       </div>
 
       {/* Main 3D Canvas Stage */}
-      <div className="relative aspect-[16/9] w-full bg-[#0B1118] overflow-hidden select-none group">
+      <div className="relative aspect-[16/9] w-full bg-[#051322] overflow-hidden select-none group">
         <canvas
           ref={canvasRef}
           width={1280}
@@ -885,7 +885,7 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
 
         {/* Top-Left Telemetry Overlay */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10 pointer-events-none text-xs font-mono">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/80 backdrop-blur-md border border-white/10 text-white">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-sky-950/85 backdrop-blur-md border border-sky-400/20 text-white">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-bold text-white">3DGS ENGINE v2.4</span>
             <span className="text-white/30">|</span>
@@ -894,7 +894,7 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
             <span>PSNR: 34.8 dB</span>
           </div>
 
-          <div className="px-3 py-1.5 rounded-lg bg-black/80 backdrop-blur-md border border-white/10 text-[11px] text-white/80 space-y-0.5">
+          <div className="px-3 py-1.5 rounded-lg bg-sky-950/85 backdrop-blur-md border border-sky-400/20 text-[11px] text-white/80 space-y-0.5">
             <div>CAM PITCH: {cameraAngleX.toFixed(1)}° • YAW: {cameraAngleY.toFixed(1)}°</div>
             <div>ZOOM DIST: {cameraDistance.toFixed(0)}m • FOV: 45°</div>
             <div className="text-cyan-300">PENETRATION DEPTH: -4.5m MSL</div>
@@ -903,7 +903,7 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
 
         {/* Top-Right Quick Perspective Camera Presets */}
         <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
-          <div className="p-1 rounded-xl bg-black/85 backdrop-blur-md border border-white/10 flex items-center gap-1">
+          <div className="p-1 rounded-xl bg-sky-950/85 backdrop-blur-md border border-sky-400/20 flex items-center gap-1">
             <button
               onClick={() => setPresetView('TOP_DOWN')}
               className="px-2 py-1 text-[11px] font-mono text-white/80 hover:text-white hover:bg-white/10 rounded transition-colors"
@@ -945,15 +945,15 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
         {/* Bottom Floating Control Bar */}
         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between z-10 pointer-events-auto">
           {/* Slicing Plane & Layer Toggles */}
-          <div className="flex items-center gap-2 p-1.5 rounded-xl bg-black/85 backdrop-blur-md border border-white/10 text-xs text-white">
+          <div className="flex items-center gap-2 p-1.5 rounded-xl bg-sky-950/85 backdrop-blur-md border border-sky-400/20 text-xs text-white">
             <button
               onClick={() => setIsAutoRotate(!isAutoRotate)}
               className={`px-2.5 py-1 rounded-lg text-xs font-mono flex items-center gap-1.5 transition-colors ${
-                isAutoRotate ? 'bg-white text-black font-bold' : 'text-white/70 hover:text-white'
+                isAutoRotate ? 'bg-sky-500 text-white font-bold' : 'text-white/70 hover:text-white'
               }`}
             >
               {isAutoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              <span>Orbit Rotation: {isAutoRotate ? 'ON' : 'PAUSED'}</span>
+              <span>Orbit: {isAutoRotate ? 'ON' : 'PAUSED'}</span>
             </button>
 
             <div className="h-4 w-px bg-white/20" />
@@ -964,7 +964,7 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
                 showWireframeBounds ? 'bg-white/20 text-white font-bold' : 'text-white/50 hover:text-white'
               }`}
             >
-              3D Bounding Boxes: {showWireframeBounds ? 'ON' : 'OFF'}
+              3D Bounds: {showWireframeBounds ? 'ON' : 'OFF'}
             </button>
 
             <button
@@ -973,29 +973,29 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
                 showFrustum ? 'bg-white/20 text-white font-bold' : 'text-white/50 hover:text-white'
               }`}
             >
-              UAV Frustum: {showFrustum ? 'ON' : 'OFF'}
+              Frustum: {showFrustum ? 'ON' : 'OFF'}
             </button>
           </div>
 
           {/* Mouse Gestures Hint */}
-          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/10 text-[11px] font-mono text-white/70">
-            <Move className="w-3.5 h-3.5 text-white/50" />
+          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-950/80 backdrop-blur-md border border-sky-400/20 text-[11px] font-mono text-sky-200/80">
+            <Move className="w-3.5 h-3.5 text-sky-400/60" />
             <span>Left-drag: Orbit • Right-drag: Pan • Scroll: Zoom</span>
           </div>
         </div>
       </div>
 
       {/* Slicing Controls & Volumetric Metrics Dashboard */}
-      <div className="p-4 sm:p-5 border-t border-black/[0.08] space-y-4 bg-[#FFFFFF]">
+      <div className="p-4 sm:p-5 border-t border-sky-900/10 space-y-4 bg-[#FFFFFF]">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Depth Slicing Plane & Splat Density Sliders */}
           <div className="space-y-3 text-xs">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-[#1C1C1B] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5">
-                <Sliders className="w-3.5 h-3.5 text-[#1C1C1B]" />
+              <span className="font-semibold text-[#0A1C30] font-mono text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                <Sliders className="w-3.5 h-3.5 text-[#0284C7]" />
                 Depth Slicing Plane (Water Column Elevation)
               </span>
-              <strong className="text-[#1C1C1B] font-mono">{depthSliceY.toFixed(2)} m MSL</strong>
+              <strong className="text-[#0A1C30] font-mono">{depthSliceY.toFixed(2)} m MSL</strong>
             </div>
 
             <input
@@ -1005,17 +1005,17 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
               step={0.1}
               value={depthSliceY}
               onChange={(e) => setDepthSliceY(Number(e.target.value))}
-              className="w-full accent-[#1C1C1B] cursor-pointer"
+              className="w-full accent-[#0284C7] cursor-pointer"
             />
 
-            <div className="flex justify-between text-[10px] font-mono text-[#71716E]">
+            <div className="flex justify-between text-[10px] font-mono text-[#567394]">
               <span>-4.5m (Full Seabed)</span>
               <span>-2.0m (Sagging Net Pocket)</span>
               <span>0.0m (Surface Only)</span>
             </div>
 
-            <div className="pt-2 border-t border-black/[0.06] flex items-center justify-between">
-              <span className="text-[#71716E] font-mono text-[11px]">Gaussian Scale Factor:</span>
+            <div className="pt-2 border-t border-sky-900/10 flex items-center justify-between">
+              <span className="text-[#567394] font-mono text-[11px]">Gaussian Scale Factor:</span>
               <div className="flex items-center gap-2">
                 {[0.8, 1.2, 1.6].map((scale) => (
                   <button
@@ -1023,8 +1023,8 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
                     onClick={() => setSplatScale(scale)}
                     className={`px-2 py-0.5 rounded text-[11px] font-mono ${
                       splatScale === scale
-                        ? 'bg-[#1C1C1B] text-white font-bold'
-                        : 'bg-[#F4F4F2] text-[#71716E] hover:text-[#1C1C1B]'
+                        ? 'bg-[#0A2540] text-white font-bold'
+                        : 'bg-[#EBF3F9] text-[#567394] hover:text-[#0A1C30]'
                     }`}
                   >
                     {scale}x
@@ -1035,11 +1035,11 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
           </div>
 
           {/* 3D Volumetric Selected Target Diagnostics Card (2 cols) */}
-          <div className="md:col-span-2 p-4 rounded-xl border border-black/[0.08] bg-[#F9F9F7] space-y-3">
+          <div className="md:col-span-2 p-4 rounded-xl border border-sky-900/15 bg-gradient-to-br from-[#F0F6FA] to-[#E8F2FA] space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Crosshair className="w-4 h-4 text-rose-700" />
-                <h4 className="text-xs font-bold font-mono text-[#1C1C1B] uppercase tracking-wider">
+                <Crosshair className="w-4 h-4 text-rose-600" />
+                <h4 className="text-xs font-bold font-mono text-[#0A1C30] uppercase tracking-wider">
                   3D Volumetric Debris Profiler: {selectedDebrisInfo?.trackId || 'TRACK #1042'}
                 </h4>
               </div>
@@ -1049,37 +1049,37 @@ export const GaussianSplattingViewer: React.FC<GaussianSplattingViewerProps> = (
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-              <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-black/[0.06] space-y-0.5">
-                <span className="text-[10px] text-[#71716E] block font-semibold">SUBMERGED VOL</span>
-                <span className="text-sm font-bold text-[#1C1C1B]">{selectedDebrisInfo?.submergedVolumeM3} m³</span>
+              <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-sky-900/10 space-y-0.5">
+                <span className="text-[10px] text-[#567394] block font-semibold">SUBMERGED VOL</span>
+                <span className="text-sm font-bold text-[#0A1C30]">{selectedDebrisInfo?.submergedVolumeM3} m³</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-black/[0.06] space-y-0.5">
-                <span className="text-[10px] text-[#71716E] block font-semibold">DEPTH RANGE</span>
-                <span className="text-sm font-bold text-[#1C1C1B]">{selectedDebrisInfo?.depthRange}</span>
+              <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-sky-900/10 space-y-0.5">
+                <span className="text-[10px] text-[#567394] block font-semibold">DEPTH RANGE</span>
+                <span className="text-sm font-bold text-[#0A1C30]">{selectedDebrisInfo?.depthRange}</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-black/[0.06] space-y-0.5">
-                <span className="text-[10px] text-[#71716E] block font-semibold">ESTIMATED MASS</span>
-                <span className="text-sm font-bold text-[#1C1C1B]">{selectedDebrisInfo?.estimatedMassKg} kg</span>
+              <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-sky-900/10 space-y-0.5">
+                <span className="text-[10px] text-[#567394] block font-semibold">ESTIMATED MASS</span>
+                <span className="text-sm font-bold text-[#0A1C30]">{selectedDebrisInfo?.estimatedMassKg} kg</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-black/[0.06] space-y-0.5">
-                <span className="text-[10px] text-[#71716E] block font-semibold">DRIFT BEARING</span>
+              <div className="p-2.5 rounded-lg bg-[#FFFFFF] border border-sky-900/10 space-y-0.5">
+                <span className="text-[10px] text-[#567394] block font-semibold">DRIFT BEARING</span>
                 <span className="text-sm font-bold text-rose-700">{selectedDebrisInfo?.driftVector}</span>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-[#71716E] pt-1">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] font-mono text-[#567394] pt-1">
               <span>{selectedDebrisInfo?.submergedEntanglementRisk}</span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setPresetView('FOCUS_NET')}
-                  className="px-2.5 py-1 rounded bg-[#FFFFFF] hover:bg-[#E8E8E6] border border-black/10 text-[#1C1C1B] font-semibold text-xs transition-colors shadow-sm"
+                  className="px-2.5 py-1 rounded bg-[#FFFFFF] hover:bg-[#EBF3F9] border border-sky-900/15 text-[#0A1C30] font-semibold text-xs transition-colors shadow-xs"
                 >
                   3D Orbit Lock
                 </button>
                 {onSelectTrack && (
                   <button
                     onClick={() => onSelectTrack(selectedDebrisId)}
-                    className="px-3 py-1 rounded bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] font-semibold text-xs transition-colors shadow-sm"
+                    className="px-3 py-1 rounded bg-[#0A2540] hover:bg-[#0c3156] text-white font-semibold text-xs transition-colors shadow-xs"
                   >
                     View Detection Dossier →
                   </button>

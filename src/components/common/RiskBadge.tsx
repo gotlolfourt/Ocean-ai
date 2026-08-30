@@ -29,7 +29,7 @@ export const RiskBadge: React.FC<RiskBadgeProps> = ({
       border: 'border-rose-300',
       text: 'text-rose-900',
       dot: 'bg-rose-600',
-      glow: 'shadow-sm',
+      glow: 'shadow-xs',
     },
     HIGH: {
       bg: 'bg-orange-50',
@@ -46,10 +46,10 @@ export const RiskBadge: React.FC<RiskBadgeProps> = ({
       glow: '',
     },
     LOW: {
-      bg: 'bg-[#F4F4F2]',
-      border: 'border-black/10',
-      text: 'text-neutral-700',
-      dot: 'bg-neutral-500',
+      bg: 'bg-[#EBF3F9]',
+      border: 'border-sky-900/15',
+      text: 'text-[#3E5C76]',
+      dot: 'bg-sky-500',
       glow: '',
     },
   }[level];
@@ -64,7 +64,7 @@ export const RiskBadge: React.FC<RiskBadgeProps> = ({
     <span
       onClick={onClick}
       className={`inline-flex items-center gap-1.5 rounded-full border ${styles.bg} ${styles.border} ${styles.text} ${styles.glow} ${sizeClasses} ${
-        onClick ? 'cursor-pointer hover:bg-white transition-all' : ''
+        onClick ? 'cursor-pointer hover:bg-white transition-all shadow-xs' : ''
       }`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${styles.dot} ${level === 'CRITICAL' ? 'animate-ping' : ''}`} />

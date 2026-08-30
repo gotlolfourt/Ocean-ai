@@ -74,7 +74,7 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
           particleCount: 120,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ['#06b6d4', '#10b981', '#38bdf8', '#fbbf24'],
+          colors: ['#0284C7', '#0EA5E9', '#38BDF8', '#10B981'],
         });
 
         addToast({
@@ -130,7 +130,7 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
 
   if (loading) {
     return (
-      <div className="p-8 text-center text-slate-400 font-mono text-xs">
+      <div className="p-8 text-center text-[#567394] font-mono text-xs">
         Loading mission dispatch telemetry...
       </div>
     );
@@ -139,10 +139,10 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
   if (!mission) {
     return (
       <div className="p-8 text-center space-y-3">
-        <div className="text-sm font-bold text-slate-300">Mission Record Not Found</div>
+        <div className="text-sm font-bold text-[#0A1C30]">Mission Record Not Found</div>
         <button
           onClick={() => navigate('/cleanup')}
-          className="text-xs text-cyan-400 font-mono hover:underline"
+          className="text-xs text-[#0284C7] font-mono hover:underline"
         >
           Return to Operations Hub
         </button>
@@ -153,23 +153,23 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
   return (
     <div className="p-4 sm:p-8 space-y-6 max-w-6xl mx-auto font-sans">
       {/* Top Header & Breadcrumb */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-black/[0.08]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-sky-900/10">
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/cleanup')}
-            className="p-2 rounded-lg bg-[#FFFFFF] border border-black/10 text-[#71716E] hover:text-[#1C1C1B] transition-colors shadow-sm"
+            className="p-2 rounded-lg bg-[#FFFFFF] border border-sky-900/15 text-[#567394] hover:text-[#0A1C30] transition-colors shadow-xs"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold tracking-tight text-[#1C1C1B] font-mono">
+              <h1 className="text-xl font-bold tracking-tight text-[#0A1C30] font-mono">
                 {mission.missionCode || mission.id}: {mission.title}
               </h1>
               <StatusBadge status={mission.priority} type="priority" />
               <StatusBadge status={mission.status} type="cleanup" />
             </div>
-            <p className="text-xs text-[#71716E] font-mono mt-1">
+            <p className="text-xs text-[#567394] font-mono mt-1">
               Zone: {mission.zoneName} • Assigned: {mission.assignedTeam}
             </p>
           </div>
@@ -181,9 +181,9 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
             <button
               onClick={() => handleUpdateStatus('IN_PROGRESS')}
               disabled={updating}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] text-xs font-semibold transition-all shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0A2540] hover:bg-[#0c3156] text-white text-xs font-semibold transition-all shadow-xs"
             >
-              <Clock className="w-3.5 h-3.5" />
+              <Clock className="w-3.5 h-3.5 text-sky-300" />
               <span>Mark IN_PROGRESS (Deploy Vessel)</span>
             </button>
           )}
@@ -192,7 +192,7 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
             <button
               onClick={() => handleUpdateStatus('COMPLETED')}
               disabled={updating}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-all shadow-sm"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-all shadow-xs"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Verify & Complete Mission</span>
@@ -206,34 +206,34 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
         {/* Left Column: Mission Details & Sector Map */}
         <div className="space-y-6">
           {/* Mission Telemetry Summary */}
-          <div className="p-5 rounded-xl border border-black/[0.08] bg-[#FFFFFF] space-y-4 shadow-sm">
-            <h3 className="text-xs font-bold text-[#1C1C1B] uppercase tracking-wider font-mono flex items-center gap-2">
-              <LifeBuoy className="w-4 h-4 text-[#1C1C1B]" />
+          <div className="p-5 rounded-xl border border-sky-900/15 bg-[#FFFFFF] space-y-4 shadow-xs">
+            <h3 className="text-xs font-bold text-[#0A1C30] uppercase tracking-wider font-mono flex items-center gap-2">
+              <LifeBuoy className="w-4 h-4 text-[#0284C7]" />
               <span>Response Unit Parameters</span>
             </h3>
 
             <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-              <div className="p-3 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                <span className="text-[#71716E] block text-[10px] uppercase font-semibold">DEPLOYED VESSEL / TEAM</span>
-                <span className="text-[#1C1C1B] font-bold">{mission.assignedTeam}</span>
+              <div className="p-3 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                <span className="text-[#567394] block text-[10px] uppercase font-semibold">DEPLOYED VESSEL / TEAM</span>
+                <span className="text-[#0A1C30] font-bold">{mission.assignedTeam}</span>
               </div>
-              <div className="p-3 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                <span className="text-[#71716E] block text-[10px] uppercase font-semibold">ESTIMATED PAYLOAD</span>
-                <span className="text-[#1C1C1B] font-bold">{mission.estimatedQuantityKg} kg</span>
+              <div className="p-3 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                <span className="text-[#567394] block text-[10px] uppercase font-semibold">ESTIMATED PAYLOAD</span>
+                <span className="text-[#0A1C30] font-bold">{mission.estimatedQuantityKg} kg</span>
               </div>
-              <div className="p-3 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                <span className="text-[#71716E] block text-[10px] uppercase font-semibold">SCHEDULED DATE</span>
-                <span className="text-[#1C1C1B]">{mission.scheduledDate}</span>
+              <div className="p-3 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                <span className="text-[#567394] block text-[10px] uppercase font-semibold">SCHEDULED DATE</span>
+                <span className="text-[#0A1C30]">{mission.scheduledDate}</span>
               </div>
-              <div className="p-3 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                <span className="text-[#71716E] block text-[10px] uppercase font-semibold">CURRENT STAGE</span>
+              <div className="p-3 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                <span className="text-[#567394] block text-[10px] uppercase font-semibold">CURRENT STAGE</span>
                 <span className="text-emerald-700 font-bold">{mission.status}</span>
               </div>
             </div>
 
             {mission.notes && (
-              <div className="p-3 rounded-lg bg-[#F9F9F7] border border-black/[0.06] text-xs text-[#1C1C1B]">
-                <span className="text-[10px] font-mono text-[#71716E] uppercase block mb-1 font-semibold">
+              <div className="p-3 rounded-lg bg-[#F0F6FA] border border-sky-900/10 text-xs text-[#0A1C30]">
+                <span className="text-[10px] font-mono text-[#567394] uppercase block mb-1 font-semibold">
                   Dispatch Directives
                 </span>
                 <p className="leading-relaxed">{mission.notes}</p>
@@ -242,8 +242,8 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
           </div>
 
           {/* Map Preview */}
-          <div className="p-4 rounded-xl border border-black/[0.08] bg-[#FFFFFF] space-y-3 shadow-sm">
-            <h3 className="text-xs font-bold text-[#1C1C1B] uppercase tracking-wider font-mono">
+          <div className="p-4 rounded-xl border border-sky-900/15 bg-[#FFFFFF] space-y-3 shadow-xs">
+            <h3 className="text-xs font-bold text-[#0A1C30] uppercase tracking-wider font-mono">
               Deployment Sector Overlay
             </h3>
             <SensorFusionMap heightClass="h-[240px]" />
@@ -253,10 +253,10 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
         {/* Right Column: Weight Logging & Before/After Evidence */}
         <div className="space-y-6">
           {/* Debris Weight Logger */}
-          <div className="p-5 rounded-xl border border-black/[0.08] bg-[#FFFFFF] space-y-4 shadow-sm">
+          <div className="p-5 rounded-xl border border-sky-900/15 bg-[#FFFFFF] space-y-4 shadow-xs">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-[#1C1C1B] uppercase tracking-wider font-mono flex items-center gap-2">
-                <Scale className="w-4 h-4 text-[#1C1C1B]" />
+              <h3 className="text-xs font-bold text-[#0A1C30] uppercase tracking-wider font-mono flex items-center gap-2">
+                <Scale className="w-4 h-4 text-[#0284C7]" />
                 <span>Recovered Waste Weight Logger</span>
               </h3>
               <span className="text-xs font-mono text-emerald-700 font-bold">
@@ -264,19 +264,19 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
               </span>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06] flex items-center justify-between gap-4">
+            <div className="p-3.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10 flex items-center justify-between gap-4">
               <div className="space-y-0.5">
-                <span className="text-xs text-[#71716E] font-sans">Scale Reading (kg):</span>
+                <span className="text-xs text-[#567394] font-sans">Scale Reading (kg):</span>
                 <input
                   type="number"
                   min={1}
                   disabled={mission.status === 'COMPLETED'}
                   value={actualWeight}
                   onChange={(e) => setActualWeight(Number(e.target.value))}
-                  className="w-32 px-3 py-1.5 rounded bg-[#FFFFFF] border border-black/10 text-[#1C1C1B] font-mono font-bold text-sm focus:outline-none focus:border-black"
+                  className="w-32 px-3 py-1.5 rounded bg-[#FFFFFF] border border-sky-900/15 text-[#0A1C30] font-mono font-bold text-sm focus:outline-none focus:border-sky-500"
                 />
               </div>
-              <div className="text-right text-xs font-mono text-[#71716E]">
+              <div className="text-right text-xs font-mono text-[#567394]">
                 <span>Estimated: <strong>{mission.estimatedQuantityKg} kg</strong></span>
                 <div className="text-[11px] text-emerald-700 mt-0.5 font-semibold">
                   Δ Variance: {actualWeight - mission.estimatedQuantityKg} kg
@@ -286,10 +286,10 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
           </div>
 
           {/* Evidence Verification Gallery */}
-          <div className="p-5 rounded-xl border border-black/[0.08] bg-[#FFFFFF] space-y-4 shadow-sm">
+          <div className="p-5 rounded-xl border border-sky-900/15 bg-[#FFFFFF] space-y-4 shadow-xs">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-[#1C1C1B] uppercase tracking-wider font-mono flex items-center gap-2">
-                <Camera className="w-4 h-4 text-[#1C1C1B]" />
+              <h3 className="text-xs font-bold text-[#0A1C30] uppercase tracking-wider font-mono flex items-center gap-2">
+                <Camera className="w-4 h-4 text-[#0284C7]" />
                 <span>Before / After Photographic Verification</span>
               </h3>
             </div>
@@ -300,11 +300,11 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
                 return (
                   <div
                     key={type}
-                    className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06] space-y-2 flex flex-col justify-between"
+                    className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10 space-y-2 flex flex-col justify-between"
                   >
-                    <span className="font-mono text-[10px] text-[#71716E] font-bold">{type}</span>
+                    <span className="font-mono text-[10px] text-[#567394] font-bold">{type}</span>
                     {found ? (
-                      <div className="aspect-square rounded-lg overflow-hidden border border-black/10 bg-[#FFFFFF]">
+                      <div className="aspect-square rounded-lg overflow-hidden border border-sky-900/15 bg-[#FFFFFF]">
                         <img
                           src={found.imageUrl}
                           alt={type}
@@ -312,13 +312,13 @@ export const CleanupDetailPage: React.FC<CleanupDetailPageProps> = ({ id }) => {
                         />
                       </div>
                     ) : (
-                      <div className="aspect-square rounded-lg border border-dashed border-black/20 bg-[#FFFFFF] flex items-center justify-center text-[10px] text-[#71716E] font-mono">
+                      <div className="aspect-square rounded-lg border border-dashed border-sky-900/20 bg-[#FFFFFF] flex items-center justify-center text-[10px] text-[#567394] font-mono">
                         No image
                       </div>
                     )}
                     <button
                       onClick={() => handleSimulateEvidenceUpload(type as any)}
-                      className="w-full py-1 rounded bg-[#FFFFFF] hover:bg-[#F4F4F2] text-[#1C1C1B] text-[10px] font-mono border border-black/10 shadow-sm"
+                      className="w-full py-1 rounded bg-[#FFFFFF] hover:bg-[#EBF3F9] text-[#0A1C30] text-[10px] font-mono border border-sky-900/15 shadow-xs"
                     >
                       {found ? 'Replace' : 'Upload'}
                     </button>

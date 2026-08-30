@@ -34,7 +34,7 @@ export const ReportsPage: React.FC = () => {
       doc.text(`Operational Report Type: ${reportType}`, 20, 38);
       doc.text(`Coverage Sector: Mumbai & Konkan Marine Fairway`, 20, 46);
 
-      doc.setDrawColor(6, 182, 212);
+      doc.setDrawColor(2, 132, 199);
       doc.line(20, 52, 190, 52);
 
       doc.setFontSize(14);
@@ -99,15 +99,15 @@ export const ReportsPage: React.FC = () => {
   return (
     <div className="p-4 sm:p-8 space-y-6 max-w-6xl mx-auto font-sans">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-black/[0.08]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-sky-900/10">
         <div>
           <div className="flex items-center gap-2.5">
-            <FileText className="w-5 h-5 text-[#1C1C1B]" />
-            <h1 className="text-2xl font-bold tracking-tight text-[#1C1C1B]">
+            <FileText className="w-5 h-5 text-[#0284C7]" />
+            <h1 className="text-2xl font-bold tracking-tight text-[#0A1C30]">
               Executive Reports & Audit Export Generator
             </h1>
           </div>
-          <p className="text-xs text-[#71716E] mt-1">
+          <p className="text-xs text-[#567394] mt-1">
             Generate maritime compliance dossiers, environmental audits and raw CSV datasets
           </p>
         </div>
@@ -116,16 +116,16 @@ export const ReportsPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#F9F9F7] text-[#1C1C1B] border border-black/10 text-xs font-mono transition-colors shadow-sm font-semibold"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#EBF3F9] text-[#0A1C30] border border-sky-900/15 text-xs font-mono transition-colors shadow-xs font-semibold"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-[#1C1C1B]" />
+            <FileSpreadsheet className="w-3.5 h-3.5 text-[#0284C7]" />
             <span>Export CSV</span>
           </button>
           <button
             onClick={handleExportPDF}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] text-xs font-semibold transition-all shadow-sm"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#0A2540] hover:bg-[#0c3156] text-white text-xs font-semibold transition-all shadow-xs"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5 text-sky-300" />
             <span>Download PDF Report</span>
           </button>
         </div>
@@ -133,17 +133,17 @@ export const ReportsPage: React.FC = () => {
 
       {/* Configuration Form */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="p-5 rounded-xl border border-black/[0.08] bg-[#FFFFFF] space-y-4 text-xs shadow-sm">
-          <span className="font-bold text-[#1C1C1B] uppercase tracking-wider font-mono block">
+        <div className="p-5 rounded-xl border border-sky-900/15 bg-[#FFFFFF] space-y-4 text-xs shadow-xs">
+          <span className="font-bold text-[#0A1C30] uppercase tracking-wider font-mono block">
             Report Parameters
           </span>
 
           <div className="space-y-1.5">
-            <label className="text-[#1C1C1B] font-semibold">Report Format / Template</label>
+            <label className="text-[#0A1C30] font-semibold">Report Format / Template</label>
             <select
               value={reportType}
               onChange={(e) => setReportType(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[#F9F9F7] border border-black/10 text-[#1C1C1B] font-mono focus:outline-none focus:border-black"
+              className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-sky-900/15 text-[#0A1C30] font-mono focus:outline-none focus:border-sky-500"
             >
               <option value="DAILY_OPS">Daily Operational Command Brief</option>
               <option value="WEEKLY_TRENDS">Weekly Pollution Trend Analysis</option>
@@ -153,32 +153,32 @@ export const ReportsPage: React.FC = () => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[#1C1C1B] font-semibold">Audit Time Window</label>
+            <label className="text-[#0A1C30] font-semibold">Audit Time Window</label>
             <input
               type="text"
               value={timePeriod}
               onChange={(e) => setTimePeriod(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-[#F9F9F7] border border-black/10 text-[#1C1C1B] font-mono focus:outline-none focus:border-black"
+              className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-sky-900/15 text-[#0A1C30] font-mono focus:outline-none focus:border-sky-500"
             />
           </div>
 
-          <div className="space-y-2 pt-2 border-t border-black/[0.06]">
-            <label className="text-[#1C1C1B] font-semibold block">Sections to Append</label>
-            <label className="flex items-center gap-2 text-[#71716E] cursor-pointer">
+          <div className="space-y-2 pt-2 border-t border-sky-900/10">
+            <label className="text-[#0A1C30] font-semibold block">Sections to Append</label>
+            <label className="flex items-center gap-2 text-[#567394] cursor-pointer">
               <input
                 type="checkbox"
                 checked={includeHotspots}
                 onChange={(e) => setIncludeHotspots(e.target.checked)}
-                className="accent-[#1C1C1B] rounded"
+                className="accent-[#0284C7] rounded"
               />
               <span>Include Hotspot Spatial Cluster Analysis</span>
             </label>
-            <label className="flex items-center gap-2 text-[#71716E] cursor-pointer">
+            <label className="flex items-center gap-2 text-[#567394] cursor-pointer">
               <input
                 type="checkbox"
                 checked={includeCleanups}
                 onChange={(e) => setIncludeCleanups(e.target.checked)}
-                className="accent-[#1C1C1B] rounded"
+                className="accent-[#0284C7] rounded"
               />
               <span>Include Before/After Cleanup Verification Logs</span>
             </label>
@@ -186,60 +186,60 @@ export const ReportsPage: React.FC = () => {
         </div>
 
         {/* Live Document Preview (2 cols) */}
-        <div className="lg:col-span-2 p-6 rounded-xl border border-black/[0.08] bg-[#FFFFFF] shadow-sm space-y-6 text-[#1C1C1B] font-sans">
+        <div className="lg:col-span-2 p-6 rounded-xl border border-sky-900/15 bg-[#FFFFFF] shadow-xs space-y-6 text-[#0A1C30] font-sans">
           {/* Header */}
-          <div className="border-b border-black/[0.08] pb-4 flex items-center justify-between">
+          <div className="border-b border-sky-900/10 pb-4 flex items-center justify-between">
             <div>
-              <span className="text-[11px] font-mono text-[#71716E] font-bold uppercase tracking-widest">
+              <span className="text-[11px] font-mono text-[#0284C7] font-bold uppercase tracking-widest">
                 OceanGuard AI Command Digest
               </span>
-              <h2 className="text-lg font-bold text-[#1C1C1B] mt-0.5">
+              <h2 className="text-lg font-bold text-[#0A1C30] mt-0.5">
                 {reportType.replace(/_/g, ' ')} — {timePeriod}
               </h2>
             </div>
-            <span className="text-xs font-mono text-[#71716E]">CONFIDENTIAL / MARITIME AUTH</span>
+            <span className="text-xs font-mono text-[#567394]">CONFIDENTIAL / MARITIME AUTH</span>
           </div>
 
           {/* Body */}
           <div className="space-y-4 text-xs leading-relaxed">
             <div>
-              <h4 className="font-bold font-mono text-[#1C1C1B] uppercase tracking-wider mb-1.5">
+              <h4 className="font-bold font-mono text-[#0A1C30] uppercase tracking-wider mb-1.5">
                 1. Executive Summary
               </h4>
-              <p className="text-[#71716E]">
+              <p className="text-[#567394]">
                 During the audit period, OceanGuard AI continuous sensor fusion monitored 6 maritime sectors covering Mumbai Harbor and Konkan coastal fairways. A total of <strong>{kpis?.totalDetections || 1284}</strong> debris objects were detected, classified, and indexed by the YOLOv1.4 inference cluster. <strong>{kpis?.highRiskIncidents || 21}</strong> critical hazards (including derelict gillnets) were flagged for emergency interception.
               </p>
             </div>
 
             <div>
-              <h4 className="font-bold font-mono text-[#1C1C1B] uppercase tracking-wider mb-2">
+              <h4 className="font-bold font-mono text-[#0A1C30] uppercase tracking-wider mb-2">
                 2. Key Performance Indicators
               </h4>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-                <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                  <span className="text-[#71716E] block text-[10px] font-semibold">DETECTIONS</span>
-                  <span className="text-[#1C1C1B] font-bold">{kpis?.totalDetections || 1284}</span>
+                <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                  <span className="text-[#567394] block text-[10px] font-semibold">DETECTIONS</span>
+                  <span className="text-[#0A1C30] font-bold">{kpis?.totalDetections || 1284}</span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                  <span className="text-[#71716E] block text-[10px] font-semibold">CRITICAL HAZARDS</span>
+                <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                  <span className="text-[#567394] block text-[10px] font-semibold">CRITICAL HAZARDS</span>
                   <span className="text-rose-700 font-bold">{kpis?.highRiskIncidents || 21}</span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                  <span className="text-[#71716E] block text-[10px] font-semibold">ACTIVE HOTSPOTS</span>
+                <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                  <span className="text-[#567394] block text-[10px] font-semibold">ACTIVE HOTSPOTS</span>
                   <span className="text-amber-700 font-bold">{kpis?.activeHotspots || 18}</span>
                 </div>
-                <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                  <span className="text-[#71716E] block text-[10px] font-semibold">CLEANED MASS</span>
+                <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                  <span className="text-[#567394] block text-[10px] font-semibold">CLEANED MASS</span>
                   <span className="text-emerald-800 font-bold">{kpis?.debrisCleanedKg || 3922} kg</span>
                 </div>
               </div>
             </div>
 
             <div>
-              <h4 className="font-bold font-mono text-[#1C1C1B] uppercase tracking-wider mb-1.5">
+              <h4 className="font-bold font-mono text-[#0A1C30] uppercase tracking-wider mb-1.5">
                 3. Operational Recommendations
               </h4>
-              <ul className="list-disc list-inside text-[#71716E] space-y-1">
+              <ul className="list-disc list-inside text-[#567394] space-y-1">
                 <li>Increase UAV patrol frequency over Sector 4 during upcoming spring tide windows.</li>
                 <li>Maintain preemptive skimmer staging at Malvan Marine Sanctuary boundary.</li>
                 <li>Calibrate EO/IR sensor thresholds for night-time thermal netting tracking.</li>
@@ -247,7 +247,7 @@ export const ReportsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-[#71716E]">
+          <div className="pt-4 border-t border-sky-900/10 flex items-center justify-between text-[11px] font-mono text-[#567394]">
             <span>Prepared by: Autonomous OceanGuard AI Engine</span>
             <span>Digital Signature Verified</span>
           </div>

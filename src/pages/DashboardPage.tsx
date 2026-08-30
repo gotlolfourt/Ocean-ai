@@ -106,7 +106,7 @@ export const DashboardPage: React.FC = () => {
       value: kpis?.activeAlerts ?? 7,
       unit: 'Urgent',
       icon: <Bell className="w-4 h-4 text-rose-600" />,
-      color: 'border-rose-200 bg-[#FFFFFF] text-[#1C1C1B]',
+      color: 'border-rose-200 bg-[#FFFFFF] text-[#0A1C30]',
       badge: 'ACTION REQ',
       badgeColor: 'bg-rose-50 text-rose-800 border-rose-200',
       action: () => navigate('/detections'),
@@ -115,10 +115,10 @@ export const DashboardPage: React.FC = () => {
       title: 'Debris Detected',
       value: kpis?.totalDetections ?? 1284,
       unit: 'Objects',
-      icon: <Radar className="w-4 h-4 text-[#1C1C1B]" />,
-      color: 'border-black/[0.08] bg-[#FFFFFF] text-[#1C1C1B]',
+      icon: <Radar className="w-4 h-4 text-[#0284C7]" />,
+      color: 'border-sky-900/10 bg-[#FFFFFF] text-[#0A1C30]',
       badge: '+18% 7d',
-      badgeColor: 'bg-[#F4F4F2] text-[#1C1C1B] border-black/10',
+      badgeColor: 'bg-[#EBF3F9] text-[#0A1C30] border-sky-200',
       action: () => navigate('/detections'),
     },
     {
@@ -126,7 +126,7 @@ export const DashboardPage: React.FC = () => {
       value: kpis?.highRiskIncidents ?? 21,
       unit: 'Score ≥60',
       icon: <ShieldAlert className="w-4 h-4 text-orange-600" />,
-      color: 'border-orange-200 bg-[#FFFFFF] text-[#1C1C1B]',
+      color: 'border-orange-200 bg-[#FFFFFF] text-[#0A1C30]',
       badge: 'CRITICAL',
       badgeColor: 'bg-orange-50 text-orange-900 border-orange-200',
       action: () => navigate('/detections'),
@@ -136,27 +136,27 @@ export const DashboardPage: React.FC = () => {
       value: kpis?.activeHotspots ?? 18,
       unit: 'Sectors',
       icon: <Flame className="w-4 h-4 text-amber-600" />,
-      color: 'border-black/[0.08] bg-[#FFFFFF] text-[#1C1C1B]',
+      color: 'border-sky-900/10 bg-[#FFFFFF] text-[#0A1C30]',
       badge: 'MUMBAI #1',
-      badgeColor: 'bg-[#F4F4F2] text-[#1C1C1B] border-black/10',
+      badgeColor: 'bg-[#EBF3F9] text-[#0A1C30] border-sky-200',
       action: () => navigate('/hotspots'),
     },
     {
       title: 'Cleanup Missions',
       value: kpis?.cleanupMissionsCount ?? 3,
       unit: 'Active',
-      icon: <LifeBuoy className="w-4 h-4 text-[#1C1C1B]" />,
-      color: 'border-black/[0.08] bg-[#FFFFFF] text-[#1C1C1B]',
+      icon: <LifeBuoy className="w-4 h-4 text-[#0284C7]" />,
+      color: 'border-sky-900/10 bg-[#FFFFFF] text-[#0A1C30]',
       badge: 'CM-204 NEXT',
-      badgeColor: 'bg-[#F4F4F2] text-[#1C1C1B] border-black/10',
+      badgeColor: 'bg-[#EBF3F9] text-[#0A1C30] border-sky-200',
       action: () => navigate('/cleanup'),
     },
     {
       title: 'Sensors Online',
       value: kpis?.camerasOnline ?? '14/15',
       unit: 'Streams',
-      icon: <Video className="w-4 h-4 text-emerald-700" />,
-      color: 'border-black/[0.08] bg-[#FFFFFF] text-[#1C1C1B]',
+      icon: <Video className="w-4 h-4 text-emerald-600" />,
+      color: 'border-sky-900/10 bg-[#FFFFFF] text-[#0A1C30]',
       badge: '93.3% LIVE',
       badgeColor: 'bg-emerald-50 text-emerald-900 border-emerald-200',
       action: () => navigate('/devices'),
@@ -166,15 +166,15 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto font-sans">
       {/* Top Banner & Quick Trigger */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-black/[0.08]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-sky-900/10">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#1C1C1B] flex items-center gap-2.5">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0A1C30] flex items-center gap-2.5">
             <span>Maritime Command Dashboard</span>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[#1C1C1B] text-[#F4F4F2]">
+            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300">
               OPERATIONAL
             </span>
           </h1>
-          <p className="text-xs text-[#71716E] mt-1">
+          <p className="text-xs text-[#567394] mt-1">
             Real-time multi-sensor debris detection, risk scoring & recovery coordination
           </p>
         </div>
@@ -182,16 +182,16 @@ export const DashboardPage: React.FC = () => {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => refreshData()}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#F4F4F2] text-[#1C1C1B] border border-black/10 text-xs font-mono transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#EBF3F9] text-[#0A1C30] border border-sky-900/15 text-xs font-mono transition-colors shadow-xs"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#71716E]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#0284C7]" />
             <span>Sync Telemetry</span>
           </button>
           <button
             onClick={() => navigate('/monitoring')}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] text-xs font-semibold transition-all shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0A2540] hover:bg-[#0c3156] text-white text-xs font-semibold transition-all shadow-xs"
           >
-            <Video className="w-3.5 h-3.5" />
+            <Video className="w-3.5 h-3.5 text-sky-300" />
             <span>Live Monitoring</span>
           </button>
         </div>
@@ -203,18 +203,18 @@ export const DashboardPage: React.FC = () => {
           <div
             key={i}
             onClick={tile.action}
-            className={`p-4 rounded-xl border ${tile.color} hover:border-black/30 transition-all cursor-pointer space-y-3 flex flex-col justify-between shadow-sm`}
+            className={`p-4 rounded-xl border ${tile.color} hover:border-sky-300 transition-all cursor-pointer space-y-3 flex flex-col justify-between shadow-xs`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-[#71716E] tracking-tight">{tile.title}</span>
+              <span className="text-[11px] font-semibold text-[#567394] tracking-tight">{tile.title}</span>
               {tile.icon}
             </div>
             <div>
-              <div className="text-2xl font-bold font-mono text-[#1C1C1B] tracking-tight">
+              <div className="text-2xl font-bold font-mono text-[#0A1C30] tracking-tight">
                 {tile.value}
               </div>
               <div className="flex items-center justify-between mt-1.5 text-[10px] font-mono">
-                <span className="text-[#71716E]">{tile.unit}</span>
+                <span className="text-[#567394]">{tile.unit}</span>
                 <span className={`px-1.5 py-0.5 rounded border text-[9px] font-semibold ${tile.badgeColor}`}>
                   {tile.badge}
                 </span>
@@ -230,12 +230,12 @@ export const DashboardPage: React.FC = () => {
         <div className="lg:col-span-2 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Radar className="w-4 h-4 text-[#1C1C1B]" />
-              <h2 className="text-xs font-bold font-mono text-[#1C1C1B] uppercase tracking-wider">
+              <Radar className="w-4 h-4 text-[#0284C7]" />
+              <h2 className="text-xs font-bold font-mono text-[#0A1C30] uppercase tracking-wider">
                 Live Sensor Fusion Map
               </h2>
             </div>
-            <span className="text-xs font-mono text-[#71716E]">
+            <span className="text-xs font-mono text-[#567394]">
               Sector: Mumbai & Konkan Fairway
             </span>
           </div>
@@ -257,13 +257,13 @@ export const DashboardPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Bell className="w-4 h-4 text-rose-600" />
-              <h2 className="text-xs font-bold font-mono text-[#1C1C1B] uppercase tracking-wider">
+              <h2 className="text-xs font-bold font-mono text-[#0A1C30] uppercase tracking-wider">
                 Priority Alerts ({activeAlerts.length})
               </h2>
             </div>
             <button
               onClick={() => navigate('/detections')}
-              className="text-xs font-mono text-[#1C1C1B] hover:underline flex items-center gap-1 font-semibold"
+              className="text-xs font-mono text-[#0284C7] hover:underline flex items-center gap-1 font-semibold"
             >
               <span>View All</span>
               <ArrowRight className="w-3 h-3" />
@@ -275,39 +275,39 @@ export const DashboardPage: React.FC = () => {
               activeAlerts.map((alert) => (
                 <div
                   key={alert.id}
-                  className={`p-3.5 rounded-xl border bg-[#FFFFFF] transition-all shadow-sm ${
+                  className={`p-3.5 rounded-xl border bg-[#FFFFFF] transition-all shadow-xs ${
                     alert.severity === 'CRITICAL'
                       ? 'border-rose-300'
                       : alert.severity === 'HIGH'
                       ? 'border-orange-300'
-                      : 'border-black/[0.08]'
+                      : 'border-sky-900/10'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <RiskBadge score={alert.riskScore} size="sm" />
-                        <span className="font-mono text-[11px] text-[#71716E]">{alert.zoneName}</span>
+                        <span className="font-mono text-[11px] text-[#567394]">{alert.zoneName}</span>
                       </div>
-                      <p className="text-xs text-[#1C1C1B] font-medium leading-snug">{alert.message}</p>
+                      <p className="text-xs text-[#0A1C30] font-medium leading-snug">{alert.message}</p>
                     </div>
                   </div>
 
                   {/* Actions */}
-                  <div className="mt-3 pt-2.5 border-t border-black/[0.06] flex items-center justify-between text-xs">
+                  <div className="mt-3 pt-2.5 border-t border-sky-900/10 flex items-center justify-between text-xs">
                     <StatusBadge status={alert.status} type="alert" size="sm" />
                     <div className="flex items-center gap-1.5">
                       {alert.status === 'TRIGGERED' && (
                         <button
                           onClick={() => handleAcknowledgeAlert(alert.id)}
-                          className="px-2 py-1 rounded bg-[#F4F4F2] hover:bg-[#E8E8E6] border border-black/10 text-[#1C1C1B] text-[11px] font-medium transition-colors"
+                          className="px-2 py-1 rounded bg-[#EBF3F9] hover:bg-[#DEECF6] border border-sky-900/15 text-[#0A1C30] text-[11px] font-medium transition-colors"
                         >
                           Acknowledge
                         </button>
                       )}
                       <button
                         onClick={() => handleCreateMissionFromAlert(alert)}
-                        className="px-2.5 py-1 rounded bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] text-[11px] font-semibold transition-colors shadow-sm"
+                        className="px-2.5 py-1 rounded bg-[#0A2540] hover:bg-[#0c3156] text-white text-[11px] font-semibold transition-colors shadow-xs"
                       >
                         Dispatch Cleanup
                       </button>
@@ -316,7 +316,7 @@ export const DashboardPage: React.FC = () => {
                 </div>
               ))
             ) : (
-              <div className="p-8 text-center rounded-xl bg-[#FFFFFF] border border-black/[0.08] text-xs text-[#71716E]">
+              <div className="p-8 text-center rounded-xl bg-[#FFFFFF] border border-sky-900/10 text-xs text-[#567394]">
                 No unresolved active alerts in this sector.
               </div>
             )}
@@ -330,22 +330,22 @@ export const DashboardPage: React.FC = () => {
         <div className="lg:col-span-2 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#1C1C1B]" />
-              <h2 className="text-xs font-bold font-mono text-[#1C1C1B] uppercase tracking-wider">
+              <Activity className="w-4 h-4 text-[#0284C7]" />
+              <h2 className="text-xs font-bold font-mono text-[#0A1C30] uppercase tracking-wider">
                 Recent AI Detections & Tracking Feed
               </h2>
             </div>
             <button
               onClick={() => navigate('/detections')}
-              className="text-xs font-mono text-[#1C1C1B] hover:underline font-semibold"
+              className="text-xs font-mono text-[#0284C7] hover:underline font-semibold"
             >
               Full Explorer ({kpis?.totalDetections || 1284}) →
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-black/[0.08] bg-[#FFFFFF] shadow-sm">
+          <div className="overflow-x-auto rounded-xl border border-sky-900/15 bg-[#FFFFFF] shadow-xs">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F9F9F7] text-[#71716E] font-mono text-[10px] uppercase border-b border-black/[0.06] tracking-wider">
+              <thead className="bg-[#F0F6FA] text-[#567394] font-mono text-[10px] uppercase border-b border-sky-900/10 tracking-wider">
                 <tr>
                   <th className="px-3.5 py-3">Detection / Track</th>
                   <th className="px-3 py-3">Class & Size</th>
@@ -355,18 +355,18 @@ export const DashboardPage: React.FC = () => {
                   <th className="px-3 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/[0.06] font-sans">
+              <tbody className="divide-y divide-sky-900/10 font-sans">
                 {recentDetections.slice(0, 6).map((det) => (
-                  <tr key={det.id} className="hover:bg-[#F9F9F7] transition-colors">
+                  <tr key={det.id} className="hover:bg-[#F0F6FA] transition-colors">
                     <td className="px-3.5 py-2.5 font-mono">
-                      <div className="font-bold text-[#1C1C1B]">{det.trackId || det.id}</div>
-                      <div className="text-[10px] text-[#71716E]">{new Date(det.timestamp).toLocaleTimeString()}</div>
+                      <div className="font-bold text-[#0A1C30]">{det.trackId || det.id}</div>
+                      <div className="text-[10px] text-[#567394]">{new Date(det.timestamp).toLocaleTimeString()}</div>
                     </td>
                     <td className="px-3 py-2.5">
-                      <div className="font-semibold text-[#1C1C1B]">{det.className}</div>
-                      <div className="text-[10px] text-[#71716E] font-mono">Est. {det.estimatedSizeMeters}m</div>
+                      <div className="font-semibold text-[#0A1C30]">{det.className}</div>
+                      <div className="text-[10px] text-[#567394] font-mono">Est. {det.estimatedSizeMeters}m</div>
                     </td>
-                    <td className="px-3 py-2.5 font-mono font-semibold text-[#1C1C1B]">
+                    <td className="px-3 py-2.5 font-mono font-semibold text-[#0A1C30]">
                       {Math.round(det.confidence * 100)}%
                     </td>
                     <td className="px-3 py-2.5">
@@ -377,20 +377,20 @@ export const DashboardPage: React.FC = () => {
                         onClick={() => setSelectedRiskModal(det)}
                       />
                     </td>
-                    <td className="px-3 py-2.5 text-[#1C1C1B]">
+                    <td className="px-3 py-2.5 text-[#0A1C30]">
                       <div className="truncate max-w-[140px] text-xs">{det.zoneName}</div>
-                      <div className="text-[10px] text-[#71716E] font-mono truncate">{det.deviceName}</div>
+                      <div className="text-[10px] text-[#567394] font-mono truncate">{det.deviceName}</div>
                     </td>
                     <td className="px-3 py-2.5 text-right space-x-1.5 font-mono">
                       <button
                         onClick={() => setSelectedRiskModal(det)}
-                        className="px-2 py-1 rounded bg-[#F4F4F2] hover:bg-[#E8E8E6] text-[#1C1C1B] border border-black/[0.08] text-[10px] font-medium"
+                        className="px-2 py-1 rounded bg-[#EBF3F9] hover:bg-[#DEECF6] text-[#0A1C30] border border-sky-900/10 text-[10px] font-medium"
                       >
                         Explain
                       </button>
                       <button
                         onClick={() => navigate(`/detections/${det.id}`)}
-                        className="px-2 py-1 rounded bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] text-[10px] font-semibold"
+                        className="px-2 py-1 rounded bg-[#0A2540] hover:bg-[#0c3156] text-white text-[10px] font-semibold"
                       >
                         Inspect
                       </button>
@@ -406,44 +406,44 @@ export const DashboardPage: React.FC = () => {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#1C1C1B]" />
-              <h2 className="text-xs font-bold font-mono text-[#1C1C1B] uppercase tracking-wider">
+              <TrendingUp className="w-4 h-4 text-[#0284C7]" />
+              <h2 className="text-xs font-bold font-mono text-[#0A1C30] uppercase tracking-wider">
                 Debris Volume Trends
               </h2>
             </div>
-            <span className="text-xs font-mono text-[#71716E]">7-Day Curve</span>
+            <span className="text-xs font-mono text-[#567394]">7-Day Curve</span>
           </div>
 
-          <div className="p-4 rounded-xl border border-black/[0.08] bg-[#FFFFFF] space-y-4 shadow-sm">
+          <div className="p-4 rounded-xl border border-sky-900/15 bg-[#FFFFFF] space-y-4 shadow-xs">
             {/* Area Chart */}
             <div className="h-44 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={trends?.weeklyDetections || []}>
                   <defs>
                     <linearGradient id="debrisGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#1C1C1B" stopOpacity={0.15} />
-                      <stop offset="95%" stopColor="#1C1C1B" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="#0284C7" stopOpacity={0.25} />
+                      <stop offset="95%" stopColor="#0284C7" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
-                  <XAxis dataKey="day" stroke="#71716E" fontSize={10} tickLine={false} />
-                  <YAxis stroke="#71716E" fontSize={10} tickLine={false} width={25} />
+                  <XAxis dataKey="day" stroke="#567394" fontSize={10} tickLine={false} />
+                  <YAxis stroke="#567394" fontSize={10} tickLine={false} width={25} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: '#FFFFFF', borderColor: 'rgba(0,0,0,0.1)', borderRadius: '8px', fontSize: '11px', color: '#1C1C1B', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}
+                    contentStyle={{ backgroundColor: '#FFFFFF', borderColor: 'rgba(2, 132, 199, 0.2)', borderRadius: '8px', fontSize: '11px', color: '#0A1C30', boxShadow: '0 4px 12px rgba(10, 28, 48, 0.08)' }}
                   />
-                  <Area type="monotone" dataKey="count" stroke="#1C1C1B" strokeWidth={1.5} fillOpacity={1} fill="url(#debrisGrad)" />
+                  <Area type="monotone" dataKey="count" stroke="#0284C7" strokeWidth={2} fillOpacity={1} fill="url(#debrisGrad)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
 
             {/* Quick Metrics */}
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-black/[0.06] text-xs font-mono">
-              <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                <span className="text-[#71716E] block text-[9px] uppercase tracking-wider">RECOVERY RATE</span>
-                <span className="text-emerald-800 font-bold text-sm">3,840 kg</span>
+            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-sky-900/10 text-xs font-mono">
+              <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                <span className="text-[#567394] block text-[9px] uppercase tracking-wider">RECOVERY RATE</span>
+                <span className="text-emerald-700 font-bold text-sm">3,840 kg</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                <span className="text-[#71716E] block text-[9px] uppercase tracking-wider">AVG CONFIDENCE</span>
-                <span className="text-[#1C1C1B] font-bold text-sm">91.8%</span>
+              <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                <span className="text-[#567394] block text-[9px] uppercase tracking-wider">AVG CONFIDENCE</span>
+                <span className="text-[#0A1C30] font-bold text-sm">91.8%</span>
               </div>
             </div>
           </div>

@@ -11,21 +11,21 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
     switch (status) {
       // Detection States: NEW, VALIDATING, CONFIRMED, TRACKING, LOST, FALSE_POSITIVE, EXPIRED, RESOLVED
       case 'NEW':
-        return 'bg-[#F4F4F2] border-black/10 text-[#1C1C1B]';
+        return 'bg-[#EBF3F9] border-sky-900/15 text-[#0A1C30]';
       case 'VALIDATING':
-        return 'bg-blue-50/80 border-blue-200 text-blue-900';
+        return 'bg-sky-50 border-sky-300 text-sky-950 font-medium';
       case 'CONFIRMED':
-        return 'bg-emerald-50 border-emerald-200 text-emerald-900 font-semibold';
+        return 'bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold';
       case 'TRACKING':
-        return 'bg-[#1C1C1B] border-black text-[#F4F4F2] shadow-sm';
+        return 'bg-[#0A2540] border-sky-900 text-sky-100 shadow-xs';
       case 'LOST':
-        return 'bg-neutral-100 border-neutral-200 text-neutral-500';
+        return 'bg-slate-100 border-slate-300 text-slate-500';
       case 'FALSE_POSITIVE':
         return 'bg-rose-50 border-rose-200 text-rose-700 line-through opacity-75';
       case 'RESOLVED':
       case 'COMPLETED':
       case 'CLEANED':
-        return 'bg-teal-50 border-teal-200 text-teal-900';
+        return 'bg-teal-50 border-teal-300 text-teal-950 font-medium';
 
       // Alert States: TRIGGERED, ACKNOWLEDGED, INVESTIGATING, ACTION_REQUIRED, ASSIGNED, RESOLVED, DISMISSED
       case 'TRIGGERED':
@@ -33,30 +33,30 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
       case 'ACKNOWLEDGED':
         return 'bg-amber-50 border-amber-300 text-amber-900';
       case 'INVESTIGATING':
-        return 'bg-neutral-100 border-neutral-300 text-neutral-800';
+        return 'bg-sky-50 border-sky-200 text-sky-900';
       case 'ACTION_REQUIRED':
         return 'bg-orange-50 border-orange-300 text-orange-900 font-bold';
       case 'ASSIGNED':
-        return 'bg-sky-50 border-sky-200 text-sky-900';
+        return 'bg-sky-50 border-sky-300 text-sky-900';
       case 'DISMISSED':
-        return 'bg-neutral-100 border-neutral-200 text-neutral-400';
+        return 'bg-slate-100 border-slate-200 text-slate-400';
 
       // Cleanup States: DRAFT, SCHEDULED, ASSIGNED, IN_PROGRESS, PAUSED, COMPLETED, CANCELLED
       case 'IN_PROGRESS':
-        return 'bg-[#1C1C1B] border-black text-white shadow-sm';
+        return 'bg-[#0A2540] border-sky-900 text-white shadow-xs';
       case 'SCHEDULED':
-        return 'bg-neutral-100 border-neutral-300 text-neutral-800';
+        return 'bg-sky-50/70 border-sky-200 text-sky-900';
       case 'PAUSED':
         return 'bg-amber-50 border-amber-200 text-amber-800';
       case 'CANCELLED':
-        return 'bg-neutral-100 border-neutral-200 text-neutral-500';
+        return 'bg-slate-100 border-slate-200 text-slate-500';
 
       // System / Device / Camera States
       case 'ONLINE':
       case 'READY':
       case 'STREAMING':
       case 'VALID':
-        return 'bg-emerald-50 border-emerald-200 text-emerald-800 font-medium';
+        return 'bg-emerald-50 border-emerald-300 text-emerald-900 font-medium';
       case 'DEGRADED':
       case 'LOW_FPS':
       case 'LOW_ACCURACY':
@@ -69,7 +69,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
         return 'bg-rose-50 border-rose-200 text-rose-700';
 
       default:
-        return 'bg-[#F4F4F2] border-black/10 text-[#1C1C1B]';
+        return 'bg-[#EBF3F9] border-sky-900/15 text-[#0A1C30]';
     }
   };
 
@@ -77,7 +77,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded border font-mono font-medium uppercase tracking-wider ${getBadgeStyle()} ${sizeClass}`}
+      className={`inline-flex items-center gap-1.5 rounded-md border font-mono font-medium uppercase tracking-wider ${getBadgeStyle()} ${sizeClass}`}
     >
       <span className="w-1.5 h-1.5 rounded-full bg-current opacity-70" />
       {status.replace(/_/g, ' ')}

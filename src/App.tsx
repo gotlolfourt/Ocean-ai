@@ -52,7 +52,7 @@ const AppContent: React.FC = () => {
 
   if (isPublicPage) {
     return (
-      <div className="min-h-screen bg-[#F4F4F2] text-[#1C1C1B] font-sans selection:bg-neutral-300 selection:text-neutral-900">
+      <div className="min-h-screen bg-[#F0F6FA] text-[#0A1C30] font-sans selection:bg-sky-200 selection:text-sky-950">
         <ToastContainer />
         {renderRoute()}
         <DemoControlWidget />
@@ -61,8 +61,8 @@ const AppContent: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F4F2] text-[#1C1C1B] flex flex-col font-sans selection:bg-neutral-300 selection:text-neutral-900">
-      {/* Top Navbar */}
+    <div className="min-h-screen bg-[#F0F6FA] text-[#0A1C30] flex flex-col font-sans selection:bg-sky-200 selection:text-sky-950">
+      {/* Top Oceanic Navbar */}
       <Navbar />
 
       {/* Main Layout Area */}
@@ -71,7 +71,7 @@ const AppContent: React.FC = () => {
         <Sidebar />
 
         {/* Dynamic Page Content */}
-        <main className="flex-1 overflow-y-auto bg-[#F4F4F2] relative pb-16">
+        <main className="flex-1 overflow-y-auto bg-[#F0F6FA] relative pb-16">
           {renderRoute()}
         </main>
       </div>

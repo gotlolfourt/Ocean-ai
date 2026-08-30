@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Play, RotateCcw, ChevronRight, Sparkles, CheckCircle2, ChevronDown, ChevronUp, Terminal } from 'lucide-react';
+import { Play, RotateCcw, ChevronRight, Sparkles, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export const DemoControlWidget: React.FC = () => {
@@ -51,17 +51,17 @@ export const DemoControlWidget: React.FC = () => {
 
   return (
     <div className="fixed bottom-4 right-4 z-40 max-w-sm w-full font-sans transition-all duration-300">
-      <div className="bg-[#FFFFFF] border border-black/10 rounded-xl shadow-xl overflow-hidden">
+      <div className="bg-[#FFFFFF] border border-sky-900/15 rounded-xl shadow-xl shadow-sky-950/10 overflow-hidden">
         {/* Header Bar */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-[#F9F9F7] border-b border-black/[0.06]">
+        <div className="flex items-center justify-between px-4 py-2.5 bg-gradient-to-r from-[#EBF3F9] to-[#E2EDF6] border-b border-sky-900/10">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neutral-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1C1C1B]"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0284C7]"></span>
             </span>
-            <span className="text-xs font-bold tracking-wider text-[#1C1C1B] uppercase flex items-center gap-1.5 font-mono">
-              <Sparkles className="w-3.5 h-3.5 text-neutral-700" />
-              Demo Walkthrough Controller
+            <span className="text-xs font-bold tracking-wider text-[#0A1C30] uppercase flex items-center gap-1.5 font-mono">
+              <Sparkles className="w-3.5 h-3.5 text-[#0284C7]" />
+              Demo Controller
             </span>
           </div>
 
@@ -70,13 +70,13 @@ export const DemoControlWidget: React.FC = () => {
               onClick={handleReset}
               disabled={isRunning}
               title="Reset Demo to Initial State"
-              className="p-1 text-[#71716E] hover:text-[#1C1C1B] hover:bg-[#E8E8E6] rounded transition-colors"
+              className="p-1 text-[#567394] hover:text-[#0A1C30] hover:bg-[#D9E9F4] rounded transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-1 text-[#71716E] hover:text-[#1C1C1B] hover:bg-[#E8E8E6] rounded transition-colors"
+              className="p-1 text-[#567394] hover:text-[#0A1C30] hover:bg-[#D9E9F4] rounded transition-colors"
             >
               {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
             </button>
@@ -85,18 +85,18 @@ export const DemoControlWidget: React.FC = () => {
 
         {/* Body when open */}
         {isOpen && (
-          <div className="p-3 space-y-3">
+          <div className="p-3 space-y-3 bg-[#FFFFFF]">
             <div className="flex items-center justify-between">
-              <div className="text-xs text-[#71716E]">
-                Current: <strong className="text-[#1C1C1B] font-mono">Step {currentStep}</strong>
+              <div className="text-xs text-[#567394]">
+                Current: <strong className="text-[#0A1C30] font-mono">Step {currentStep}</strong>
               </div>
               <button
                 onClick={handleNext}
                 disabled={isRunning}
-                className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] rounded-lg transition-all shadow-sm disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold bg-[#0A2540] hover:bg-[#0c3156] text-white rounded-lg transition-all shadow-xs disabled:opacity-50"
               >
                 <span>Run Next</span>
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-3.5 h-3.5 text-sky-300" />
               </button>
             </div>
 
@@ -111,29 +111,29 @@ export const DemoControlWidget: React.FC = () => {
                     disabled={isRunning}
                     className={`w-full text-left p-2 rounded-lg text-xs transition-all flex items-start justify-between border ${
                       isActive
-                        ? 'bg-[#1C1C1B] text-[#F4F4F2] border-black shadow-sm'
-                        : 'bg-[#F9F9F7] border-black/[0.06] text-[#71716E] hover:border-black/20 hover:text-[#1C1C1B]'
+                        ? 'bg-[#0A2540] text-white border-sky-900 shadow-xs'
+                        : 'bg-[#F4F8FA] border-sky-900/10 text-[#567394] hover:border-sky-300 hover:text-[#0A1C30] hover:bg-[#EBF3F9]'
                     }`}
                   >
                     <div className="space-y-0.5 pr-2">
                       <div className="font-semibold flex items-center gap-1.5">
                         <span
                           className={`font-mono text-[9px] px-1 py-0.2 rounded ${
-                            isActive ? 'bg-neutral-800 text-neutral-200' : 'bg-[#E8E8E6] text-[#1C1C1B]'
+                            isActive ? 'bg-sky-800 text-sky-100' : 'bg-[#DDEBF5] text-[#0A1C30]'
                           }`}
                         >
                           S{s.step}
                         </span>
                         <span>{s.label}</span>
                       </div>
-                      <p className={`text-[10px] line-clamp-1 ${isActive ? 'text-neutral-300' : 'text-[#71716E]'}`}>
+                      <p className={`text-[10px] line-clamp-1 ${isActive ? 'text-sky-200' : 'text-[#567394]'}`}>
                         {s.desc}
                       </p>
                     </div>
                     {isActive ? (
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
                     ) : (
-                      <Play className="w-3 h-3 opacity-30 shrink-0 mt-0.5" />
+                      <Play className="w-3 h-3 text-sky-400 opacity-40 shrink-0 mt-0.5" />
                     )}
                   </button>
                 );
@@ -141,11 +141,11 @@ export const DemoControlWidget: React.FC = () => {
             </div>
 
             {/* Reset button bar */}
-            <div className="pt-2 border-t border-black/[0.06] flex items-center justify-between text-[11px] text-[#71716E]">
-              <span className="font-mono text-[10px]">Deterministic Scenario</span>
+            <div className="pt-2 border-t border-sky-900/10 flex items-center justify-between text-[11px] text-[#567394]">
+              <span className="font-mono text-[10px] text-[#567394]">Deterministic Scenario</span>
               <button
                 onClick={handleReset}
-                className="text-[#1C1C1B] hover:underline font-semibold flex items-center gap-1"
+                className="text-[#0284C7] hover:text-[#0369A1] font-semibold flex items-center gap-1"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset Baseline

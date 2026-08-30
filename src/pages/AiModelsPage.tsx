@@ -68,15 +68,15 @@ export const AiModelsPage: React.FC = () => {
   return (
     <div className="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto font-sans">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-black/[0.08]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-sky-900/10">
         <div>
           <div className="flex items-center gap-2.5">
-            <BrainCircuit className="w-5 h-5 text-[#1C1C1B]" />
-            <h1 className="text-2xl font-bold tracking-tight text-[#1C1C1B]">
+            <BrainCircuit className="w-5 h-5 text-[#0284C7]" />
+            <h1 className="text-2xl font-bold tracking-tight text-[#0A1C30]">
               AI Model Registry & Inference Pipeline
             </h1>
           </div>
-          <p className="text-xs text-[#71716E] mt-1">
+          <p className="text-xs text-[#567394] mt-1">
             Weights catalog, benchmark evaluations, mAP precision curves and TensorRT acceleration runtimes
           </p>
         </div>
@@ -89,10 +89,10 @@ export const AiModelsPage: React.FC = () => {
           return (
             <div
               key={m.id}
-              className={`p-5 rounded-xl border transition-all space-y-4 shadow-sm flex flex-col justify-between bg-[#FFFFFF] ${
+              className={`p-5 rounded-xl border transition-all space-y-4 shadow-xs flex flex-col justify-between bg-[#FFFFFF] ${
                 isActive
-                  ? 'border-black ring-1 ring-black/10'
-                  : 'border-black/[0.08]'
+                  ? 'border-sky-500 ring-2 ring-sky-500/20'
+                  : 'border-sky-900/15'
               }`}
             >
               <div className="space-y-2">
@@ -102,45 +102,45 @@ export const AiModelsPage: React.FC = () => {
                       m.status === 'PRODUCTION_ACTIVE'
                         ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                         : m.status === 'STAGING_EVALUATION'
-                        ? 'bg-[#F4F4F2] text-[#1C1C1B] border-black/10'
-                        : 'bg-[#F9F9F7] text-[#71716E] border-black/10'
+                        ? 'bg-[#EBF3F9] text-[#0A1C30] border-sky-900/15'
+                        : 'bg-[#F0F6FA] text-[#567394] border-sky-900/15'
                     }`}
                   >
                     {m.status}
                   </span>
-                  <span className="text-[11px] font-mono text-[#71716E]">{m.version}</span>
+                  <span className="text-[11px] font-mono text-[#567394]">{m.version}</span>
                 </div>
 
-                <h3 className="text-base font-bold text-[#1C1C1B]">{m.name}</h3>
-                <p className="text-xs text-[#71716E] leading-relaxed">{m.desc}</p>
+                <h3 className="text-base font-bold text-[#0A1C30]">{m.name}</h3>
+                <p className="text-xs text-[#567394] leading-relaxed">{m.desc}</p>
               </div>
 
               <div className="space-y-3 pt-2">
                 <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                  <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                    <span className="text-[#71716E] block text-[10px] font-semibold">mAP@0.5:0.95</span>
+                  <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                    <span className="text-[#567394] block text-[10px] font-semibold">mAP@0.5:0.95</span>
                     <span className="text-emerald-700 font-bold">{m.mapScore}</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                    <span className="text-[#71716E] block text-[10px] font-semibold">INFERENCE SPEED</span>
-                    <span className="text-[#1C1C1B] font-bold">{m.latency}</span>
+                  <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                    <span className="text-[#567394] block text-[10px] font-semibold">INFERENCE SPEED</span>
+                    <span className="text-[#0A1C30] font-bold">{m.latency}</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                    <span className="text-[#71716E] block text-[10px] font-semibold">PRECISION</span>
-                    <span className="text-[#1C1C1B] font-bold">{m.precision}</span>
+                  <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                    <span className="text-[#567394] block text-[10px] font-semibold">PRECISION</span>
+                    <span className="text-[#0A1C30] font-bold">{m.precision}</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#F9F9F7] border border-black/[0.06]">
-                    <span className="text-[#71716E] block text-[10px] font-semibold">RECALL</span>
-                    <span className="text-[#1C1C1B] font-bold">{m.recall}</span>
+                  <div className="p-2.5 rounded-lg bg-[#F0F6FA] border border-sky-900/10">
+                    <span className="text-[#567394] block text-[10px] font-semibold">RECALL</span>
+                    <span className="text-[#0A1C30] font-bold">{m.recall}</span>
                   </div>
                 </div>
 
                 <button
                   onClick={() => setActiveModel(m.id)}
-                  className={`w-full py-2 rounded-lg text-xs font-mono font-semibold transition-all shadow-sm ${
+                  className={`w-full py-2 rounded-lg text-xs font-mono font-semibold transition-all shadow-xs ${
                     isActive
-                      ? 'bg-[#1C1C1B] text-[#F4F4F2] font-bold'
-                      : 'bg-[#F4F4F2] text-[#1C1C1B] hover:bg-[#E8E8E6] border border-black/10'
+                      ? 'bg-[#0A2540] text-white font-bold'
+                      : 'bg-[#EBF3F9] text-[#0A1C30] hover:bg-[#DEECF6] border border-sky-900/15'
                   }`}
                 >
                   {isActive ? 'Active Serving Pipeline' : 'Switch Inference Model'}
@@ -152,17 +152,17 @@ export const AiModelsPage: React.FC = () => {
       </div>
 
       {/* Hyperparameter Tuner */}
-      <div className="p-5 rounded-xl border border-black/[0.08] bg-[#FFFFFF] space-y-4 shadow-sm">
+      <div className="p-5 rounded-xl border border-sky-900/15 bg-[#FFFFFF] space-y-4 shadow-xs">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-[#1C1C1B]" />
-            <h3 className="text-xs font-bold text-[#1C1C1B] uppercase tracking-wider font-mono">
+            <Sliders className="w-4 h-4 text-[#0284C7]" />
+            <h3 className="text-xs font-bold text-[#0A1C30] uppercase tracking-wider font-mono">
               Serving Hyperparameter Thresholds
             </h3>
           </div>
           <button
             onClick={handleApplyParams}
-            className="px-3 py-1.5 rounded-lg bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] text-xs font-mono font-bold transition-colors shadow-sm"
+            className="px-3 py-1.5 rounded-lg bg-[#0A2540] hover:bg-[#0c3156] text-white text-xs font-mono font-bold transition-colors shadow-xs"
           >
             Apply Thresholds
           </button>
@@ -170,9 +170,9 @@ export const AiModelsPage: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 text-xs">
           <div className="space-y-2">
-            <div className="flex justify-between text-[#1C1C1B] font-mono">
+            <div className="flex justify-between text-[#0A1C30] font-mono">
               <span>Confidence Cutoff Threshold:</span>
-              <strong className="text-[#1C1C1B]">{(confidenceThreshold * 100).toFixed(0)}%</strong>
+              <strong className="text-[#0A1C30]">{(confidenceThreshold * 100).toFixed(0)}%</strong>
             </div>
             <input
               type="range"
@@ -181,17 +181,17 @@ export const AiModelsPage: React.FC = () => {
               step={0.05}
               value={confidenceThreshold}
               onChange={(e) => setConfidenceThreshold(Number(e.target.value))}
-              className="w-full accent-[#1C1C1B] cursor-pointer"
+              className="w-full accent-[#0284C7] cursor-pointer"
             />
-            <p className="text-[11px] text-[#71716E]">
+            <p className="text-[11px] text-[#567394]">
               Lower thresholds increase sensitivity for submerged translucent items; higher values prevent false alarms.
             </p>
           </div>
 
           <div className="space-y-2">
-            <div className="flex justify-between text-[#1C1C1B] font-mono">
+            <div className="flex justify-between text-[#0A1C30] font-mono">
               <span>NMS IoU Overlap Suppressor:</span>
-              <strong className="text-[#1C1C1B]">{(iouThreshold * 100).toFixed(0)}%</strong>
+              <strong className="text-[#0A1C30]">{(iouThreshold * 100).toFixed(0)}%</strong>
             </div>
             <input
               type="range"
@@ -200,9 +200,9 @@ export const AiModelsPage: React.FC = () => {
               step={0.05}
               value={iouThreshold}
               onChange={(e) => setIouThreshold(Number(e.target.value))}
-              className="w-full accent-[#1C1C1B] cursor-pointer"
+              className="w-full accent-[#0284C7] cursor-pointer"
             />
-            <p className="text-[11px] text-[#71716E]">
+            <p className="text-[11px] text-[#567394]">
               Controls bounding box deduplication when multiple camera angles capture the same debris track.
             </p>
           </div>

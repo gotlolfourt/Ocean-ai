@@ -99,36 +99,36 @@ export const CleanupPage: React.FC = () => {
   });
 
   const columns: { status: CleanupStatus; label: string; color: string }[] = [
-    { status: 'DRAFT', label: 'Draft / Planning', color: 'border-black/10 bg-[#F9F9F7]' },
-    { status: 'SCHEDULED', label: 'Scheduled', color: 'border-blue-200 bg-blue-50/40' },
-    { status: 'ASSIGNED', label: 'Assigned', color: 'border-amber-200 bg-amber-50/40' },
-    { status: 'IN_PROGRESS', label: 'In Progress (Active)', color: 'border-cyan-200 bg-cyan-50/40' },
-    { status: 'COMPLETED', label: 'Completed & Resolved', color: 'border-emerald-200 bg-emerald-50/40' },
+    { status: 'DRAFT', label: 'Draft / Planning', color: 'border-sky-900/15 bg-[#F0F6FA]/60' },
+    { status: 'SCHEDULED', label: 'Scheduled', color: 'border-sky-300 bg-sky-50/60' },
+    { status: 'ASSIGNED', label: 'Assigned', color: 'border-amber-200 bg-amber-50/50' },
+    { status: 'IN_PROGRESS', label: 'In Progress (Active)', color: 'border-cyan-300 bg-cyan-50/60' },
+    { status: 'COMPLETED', label: 'Completed & Resolved', color: 'border-emerald-200 bg-emerald-50/60' },
   ];
 
   return (
     <div className="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto font-sans">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-black/[0.08]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-sky-900/10">
         <div>
           <div className="flex items-center gap-2.5">
-            <LifeBuoy className="w-5 h-5 text-[#1C1C1B]" />
-            <h1 className="text-2xl font-bold tracking-tight text-[#1C1C1B]">
+            <LifeBuoy className="w-5 h-5 text-[#0284C7]" />
+            <h1 className="text-2xl font-bold tracking-tight text-[#0A1C30]">
               Marine Cleanup Operations & Dispatch Hub
             </h1>
           </div>
-          <p className="text-xs text-[#71716E] mt-1">
+          <p className="text-xs text-[#567394] mt-1">
             Coordinate recovery vessels, skimmers, coastal crews and verify evidence documentation
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           {/* View Mode Toggle */}
-          <div className="flex items-center p-1 rounded-lg bg-[#FFFFFF] border border-black/10 shadow-sm">
+          <div className="flex items-center p-1 rounded-lg bg-[#FFFFFF] border border-sky-900/15 shadow-xs">
             <button
               onClick={() => setViewMode('kanban')}
               className={`p-1.5 rounded text-xs font-mono flex items-center gap-1 transition-colors ${
-                viewMode === 'kanban' ? 'bg-[#1C1C1B] text-[#F4F4F2] font-semibold' : 'text-[#71716E] hover:text-[#1C1C1B]'
+                viewMode === 'kanban' ? 'bg-[#0A2540] text-white font-semibold shadow-xs' : 'text-[#567394] hover:text-[#0A1C30]'
               }`}
             >
               <Kanban className="w-3.5 h-3.5" />
@@ -137,7 +137,7 @@ export const CleanupPage: React.FC = () => {
             <button
               onClick={() => setViewMode('list')}
               className={`p-1.5 rounded text-xs font-mono flex items-center gap-1 transition-colors ${
-                viewMode === 'list' ? 'bg-[#1C1C1B] text-[#F4F4F2] font-semibold' : 'text-[#71716E] hover:text-[#1C1C1B]'
+                viewMode === 'list' ? 'bg-[#0A2540] text-white font-semibold shadow-xs' : 'text-[#567394] hover:text-[#0A1C30]'
               }`}
             >
               <List className="w-3.5 h-3.5" />
@@ -147,9 +147,9 @@ export const CleanupPage: React.FC = () => {
 
           <button
             onClick={() => setShowCreateModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] text-xs font-semibold transition-all shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0A2540] hover:bg-[#0c3156] text-white text-xs font-semibold transition-all shadow-xs"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 text-sky-300" />
             <span>Create Cleanup Mission</span>
           </button>
         </div>
@@ -158,13 +158,13 @@ export const CleanupPage: React.FC = () => {
       {/* Filter / Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-sm">
-          <Search className="w-3.5 h-3.5 text-[#71716E] absolute left-3 top-3" />
+          <Search className="w-3.5 h-3.5 text-[#567394] absolute left-3 top-3" />
           <input
             type="text"
             placeholder="Search missions by code, team, zone..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#FFFFFF] border border-black/10 text-[#1C1C1B] text-xs font-mono focus:outline-none focus:border-black shadow-sm"
+            className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#FFFFFF] border border-sky-900/15 text-[#0A1C30] text-xs font-mono focus:outline-none focus:border-sky-500 shadow-xs"
           />
         </div>
 
@@ -172,7 +172,7 @@ export const CleanupPage: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg bg-[#FFFFFF] border border-black/10 text-[#1C1C1B] text-xs font-mono focus:outline-none focus:border-black shadow-sm"
+            className="px-3 py-2 rounded-lg bg-[#FFFFFF] border border-sky-900/15 text-[#0A1C30] text-xs font-mono focus:outline-none focus:border-sky-500 shadow-xs"
           >
             <option value="ALL">All Mission Stages</option>
             <option value="DRAFT">Draft</option>
@@ -192,10 +192,10 @@ export const CleanupPage: React.FC = () => {
             return (
               <div key={col.status} className={`p-3 rounded-xl border ${col.color} space-y-3 min-h-[450px]`}>
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-xs font-bold font-mono uppercase tracking-wider text-[#1C1C1B]">
+                  <span className="text-xs font-bold font-mono uppercase tracking-wider text-[#0A1C30]">
                     {col.label}
                   </span>
-                  <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-[#FFFFFF] text-[#71716E] border border-black/10 shadow-sm">
+                  <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-[#FFFFFF] text-[#567394] border border-sky-900/15 shadow-xs">
                     {colMissions.length}
                   </span>
                 </div>
@@ -205,32 +205,32 @@ export const CleanupPage: React.FC = () => {
                     <div
                       key={m.id}
                       onClick={() => navigate(`/cleanup/${m.id}`)}
-                      className="p-3.5 rounded-xl border border-black/[0.08] bg-[#FFFFFF] hover:border-black/30 hover:shadow-md transition-all cursor-pointer space-y-2.5 shadow-sm group"
+                      className="p-3.5 rounded-xl border border-sky-900/10 bg-[#FFFFFF] hover:border-sky-400 hover:shadow-md transition-all cursor-pointer space-y-2.5 shadow-xs group"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-bold text-[#1C1C1B]">
+                        <span className="font-mono text-xs font-bold text-[#0A1C30]">
                           {m.missionCode}
                         </span>
                         <StatusBadge status={m.priority} type="priority" size="sm" />
                       </div>
 
                       <div className="space-y-1">
-                        <div className="text-xs font-bold text-[#1C1C1B] line-clamp-1">{m.title}</div>
-                        <div className="text-[11px] text-[#71716E] flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-[#71716E] shrink-0" />
+                        <div className="text-xs font-bold text-[#0A1C30] line-clamp-1">{m.title}</div>
+                        <div className="text-[11px] text-[#567394] flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-[#0284C7] shrink-0" />
                           <span className="truncate">{m.zoneName}</span>
                         </div>
                       </div>
 
-                      <div className="pt-2 border-t border-black/[0.06] flex items-center justify-between text-[11px] font-mono text-[#71716E]">
+                      <div className="pt-2 border-t border-sky-900/10 flex items-center justify-between text-[11px] font-mono text-[#567394]">
                         <span>{m.assignedTeam}</span>
-                        <span className="font-bold text-[#1C1C1B]">{m.estimatedQuantityKg} kg</span>
+                        <span className="font-bold text-[#0A1C30]">{m.estimatedQuantityKg} kg</span>
                       </div>
                     </div>
                   ))}
 
                   {colMissions.length === 0 && (
-                    <div className="p-6 text-center text-[#71716E] font-mono text-[11px]">
+                    <div className="p-6 text-center text-[#567394] font-mono text-[11px]">
                       No missions in this stage.
                     </div>
                   )}
@@ -241,9 +241,9 @@ export const CleanupPage: React.FC = () => {
         </div>
       ) : (
         /* List View */
-        <div className="overflow-x-auto rounded-xl border border-black/[0.08] bg-[#FFFFFF] shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-sky-900/15 bg-[#FFFFFF] shadow-xs">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#F9F9F7] text-[#71716E] font-mono text-[10px] uppercase border-b border-black/[0.06] tracking-wider">
+            <thead className="bg-[#F0F6FA] text-[#567394] font-mono text-[10px] uppercase border-b border-sky-900/10 tracking-wider">
               <tr>
                 <th className="px-4 py-3">Code / Mission</th>
                 <th className="px-4 py-3">Zone & Location</th>
@@ -254,20 +254,20 @@ export const CleanupPage: React.FC = () => {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-black/[0.06]">
+            <tbody className="divide-y divide-sky-900/10">
               {filteredMissions.map((m) => (
                 <tr
                   key={m.id}
                   onClick={() => navigate(`/cleanup/${m.id}`)}
-                  className="hover:bg-[#F9F9F7] cursor-pointer transition-colors"
+                  className="hover:bg-[#F0F6FA] cursor-pointer transition-colors"
                 >
                   <td className="px-4 py-3">
-                    <div className="font-mono font-bold text-[#1C1C1B]">{m.missionCode}</div>
-                    <div className="text-[#1C1C1B] font-medium">{m.title}</div>
+                    <div className="font-mono font-bold text-[#0A1C30]">{m.missionCode}</div>
+                    <div className="text-[#0A1C30] font-medium">{m.title}</div>
                   </td>
-                  <td className="px-4 py-3 text-[#71716E]">{m.zoneName}</td>
-                  <td className="px-4 py-3 font-mono text-[#71716E]">{m.assignedTeam}</td>
-                  <td className="px-4 py-3 font-mono font-bold text-[#1C1C1B]">{m.estimatedQuantityKg} kg</td>
+                  <td className="px-4 py-3 text-[#567394]">{m.zoneName}</td>
+                  <td className="px-4 py-3 font-mono text-[#567394]">{m.assignedTeam}</td>
+                  <td className="px-4 py-3 font-mono font-bold text-[#0A1C30]">{m.estimatedQuantityKg} kg</td>
                   <td className="px-4 py-3">
                     <StatusBadge status={m.priority} type="priority" size="sm" />
                   </td>
@@ -280,7 +280,7 @@ export const CleanupPage: React.FC = () => {
                         e.stopPropagation();
                         navigate(`/cleanup/${m.id}`);
                       }}
-                      className="px-2.5 py-1 rounded bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] text-[10px] font-semibold transition-colors shadow-sm"
+                      className="px-2.5 py-1 rounded bg-[#0A2540] hover:bg-[#0c3156] text-white text-[10px] font-semibold transition-colors shadow-xs"
                     >
                       Open Detail
                     </button>
@@ -294,16 +294,16 @@ export const CleanupPage: React.FC = () => {
 
       {/* Create Mission Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg bg-[#FFFFFF] border border-black/10 rounded-2xl shadow-2xl overflow-hidden font-sans">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-black/[0.08] bg-[#F9F9F7]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A1C30]/50 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="relative w-full max-w-lg bg-[#FFFFFF] border border-sky-900/20 rounded-2xl shadow-2xl overflow-hidden font-sans">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-sky-900/10 bg-[#F0F6FA]">
               <div className="flex items-center gap-2">
-                <LifeBuoy className="w-5 h-5 text-[#1C1C1B]" />
-                <h3 className="text-base font-bold text-[#1C1C1B]">Schedule New Cleanup Mission</h3>
+                <LifeBuoy className="w-5 h-5 text-[#0284C7]" />
+                <h3 className="text-base font-bold text-[#0A1C30]">Schedule New Cleanup Mission</h3>
               </div>
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="p-1 text-[#71716E] hover:text-[#1C1C1B] rounded"
+                className="p-1 text-[#567394] hover:text-[#0A1C30] rounded"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -311,24 +311,24 @@ export const CleanupPage: React.FC = () => {
 
             <form onSubmit={handleCreateMission} className="p-6 space-y-4 text-xs">
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#1C1C1B]">Mission Title / Objective</label>
+                <label className="font-semibold text-[#0A1C30]">Mission Title / Objective</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Mumbai Coastal Sector 4 Net Recovery"
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#F9F9F7] border border-black/10 text-[#1C1C1B] font-mono focus:outline-none focus:border-black"
+                  className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-sky-900/15 text-[#0A1C30] font-mono focus:outline-none focus:border-sky-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="font-semibold text-[#1C1C1B]">Target Maritime Zone</label>
+                  <label className="font-semibold text-[#0A1C30]">Target Maritime Zone</label>
                   <select
                     value={formZoneId}
                     onChange={(e) => setFormZoneId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F9F9F7] border border-black/10 text-[#1C1C1B] font-mono focus:outline-none focus:border-black"
+                    className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-sky-900/15 text-[#0A1C30] font-mono focus:outline-none focus:border-sky-500"
                   >
                     {zones.map((z) => (
                       <option key={z.id} value={z.id}>
@@ -339,11 +339,11 @@ export const CleanupPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-semibold text-[#1C1C1B]">Assigned Response Team</label>
+                  <label className="font-semibold text-[#0A1C30]">Assigned Response Team</label>
                   <select
                     value={formTeam}
                     onChange={(e) => setFormTeam(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F9F9F7] border border-black/10 text-[#1C1C1B] font-mono focus:outline-none focus:border-black"
+                    className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-sky-900/15 text-[#0A1C30] font-mono focus:outline-none focus:border-sky-500"
                   >
                     <option value="Coastal Team A">Coastal Team A (Skimmer 01)</option>
                     <option value="Offshore Unit Bravo">Offshore Unit Bravo (Barge 03)</option>
@@ -355,11 +355,11 @@ export const CleanupPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="font-semibold text-[#1C1C1B]">Priority Level</label>
+                  <label className="font-semibold text-[#0A1C30]">Priority Level</label>
                   <select
                     value={formPriority}
                     onChange={(e) => setFormPriority(e.target.value as Priority)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F9F9F7] border border-black/10 text-[#1C1C1B] font-mono focus:outline-none focus:border-black"
+                    className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-sky-900/15 text-[#0A1C30] font-mono focus:outline-none focus:border-sky-500"
                   >
                     <option value="CRITICAL">Critical Hazard</option>
                     <option value="HIGH">High Priority</option>
@@ -369,41 +369,41 @@ export const CleanupPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-semibold text-[#1C1C1B]">Est. Debris Payload (kg)</label>
+                  <label className="font-semibold text-[#0A1C30]">Est. Debris Payload (kg)</label>
                   <input
                     type="number"
                     required
                     min={1}
                     value={formKg}
                     onChange={(e) => setFormKg(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F9F9F7] border border-black/10 text-[#1C1C1B] font-mono focus:outline-none focus:border-black"
+                    className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-sky-900/15 text-[#0A1C30] font-mono focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="font-semibold text-[#1C1C1B]">Operational Notes</label>
+                <label className="font-semibold text-[#0A1C30]">Operational Notes</label>
                 <textarea
                   rows={3}
                   placeholder="Deployment instructions, coordinates, shallow draft constraints..."
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#F9F9F7] border border-black/10 text-[#1C1C1B] font-mono focus:outline-none focus:border-black"
+                  className="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-sky-900/15 text-[#0A1C30] font-mono focus:outline-none focus:border-sky-500"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-black/[0.08]">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-sky-900/10">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 rounded-lg bg-[#F4F4F2] hover:bg-[#E8E8E6] text-[#1C1C1B] font-medium border border-black/10"
+                  className="px-4 py-2 rounded-lg bg-[#EBF3F9] hover:bg-[#DEECF6] text-[#0A1C30] font-medium border border-sky-900/15"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 rounded-lg bg-[#1C1C1B] hover:bg-black text-[#F4F4F2] font-semibold transition-all shadow-sm disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-[#0A2540] hover:bg-[#0c3156] text-white font-semibold transition-all shadow-xs disabled:opacity-50"
                 >
                   {submitting ? 'Dispatching...' : 'Dispatch Mission'}
                 </button>
