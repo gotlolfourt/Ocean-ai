@@ -4,6 +4,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
 import { ToastContainer } from './components/common/ToastContainer';
 import { DemoControlWidget } from './components/common/DemoControlWidget';
+import { CustomCursor } from './components/common/CustomCursor';
 
 // Pages
 import { LandingPage } from './pages/LandingPage';
@@ -48,11 +49,24 @@ const AppContent: React.FC = () => {
     return <DashboardPage />;
   };
 
+  const isLanding = currentPath === '/';
   const isPublicPage = currentPath === '/' || currentPath === '/login';
+
+  if (isLanding) {
+    return (
+      <div className="min-h-screen bg-[#040D1A] text-white font-sans selection:bg-sky-500 selection:text-sky-950">
+        <CustomCursor />
+        <ToastContainer />
+        <LandingPage />
+        <DemoControlWidget />
+      </div>
+    );
+  }
 
   if (isPublicPage) {
     return (
       <div className="min-h-screen bg-[#F0F6FA] text-[#0A1C30] font-sans selection:bg-sky-200 selection:text-sky-950">
+        <CustomCursor />
         <ToastContainer />
         {renderRoute()}
         <DemoControlWidget />
@@ -62,6 +76,7 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F0F6FA] text-[#0A1C30] flex flex-col font-sans selection:bg-sky-200 selection:text-sky-950">
+      <CustomCursor />
       {/* Top Oceanic Navbar */}
       <Navbar />
 
